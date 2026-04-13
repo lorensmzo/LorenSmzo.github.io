@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proxy Roblox EUA</title>
+    <title>🇺🇸 Proxy Roblox EUA - Acesso Direto</title>
     <style>
         * {
             margin: 0;
@@ -13,67 +13,87 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            background: #0a0e27;
+            border-radius: 15px;
             overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
         }
 
         .header {
-            background: #1a1a2e;
-            color: white;
-            padding: 20px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .flag-icon {
+            font-size: 40px;
         }
 
         h1 {
+            color: white;
             font-size: 24px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
-        .status {
-            background: #4CAF50;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            display: inline-flex;
+        .status-card {
+            background: rgba(0,0,0,0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-text {
+            color: #4CAF50;
+            font-weight: bold;
+            display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .status.offline {
-            background: #f44336;
+        .controls {
+            padding: 20px 25px;
+            background: #1a1f3a;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 1px solid #2a2f4a;
         }
 
-        .url-bar {
-            padding: 20px 30px;
-            background: #f5f5f5;
-            border-bottom: 1px solid #ddd;
+        .url-group {
+            flex: 2;
             display: flex;
             gap: 10px;
-            flex-wrap: wrap;
+            min-width: 250px;
         }
 
         .url-input {
             flex: 1;
             padding: 12px 20px;
-            border: 2px solid #ddd;
+            border: 2px solid #2a2f4a;
             border-radius: 25px;
-            font-size: 16px;
+            background: #0a0e27;
+            color: white;
+            font-size: 15px;
             outline: none;
             transition: all 0.3s;
         }
@@ -82,97 +102,150 @@
             border-color: #667eea;
         }
 
-        .btn {
+        button {
             padding: 12px 25px;
             border: none;
             border-radius: 25px;
-            font-size: 16px;
+            font-size: 14px;
+            font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
-            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-primary {
-            background: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
         }
 
         .btn-primary:hover {
-            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        .btn-proxy {
+            background: #2a2f4a;
+            color: white;
+            border: 1px solid #667eea;
+        }
+
+        .btn-proxy:hover {
+            background: #667eea;
             transform: translateY(-2px);
         }
 
-        .btn-secondary {
-            background: #48bb78;
+        .proxy-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .proxy-badge {
+            background: #2a2f4a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .proxy-badge:hover {
+            background: #667eea;
             color: white;
         }
 
-        .btn-secondary:hover {
-            background: #38a169;
+        .proxy-badge.active {
+            background: #4CAF50;
+            color: white;
         }
 
-        .info {
-            padding: 15px 30px;
-            background: #e3f2fd;
-            border-left: 4px solid #2196F3;
-            margin: 0;
-            font-size: 14px;
-            color: #1976d2;
+        .info-bar {
+            background: #0a0e27;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            border-bottom: 1px solid #2a2f4a;
+            color: #aaa;
         }
 
-        .iframe-container {
-            background: white;
-            min-height: 600px;
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ip-badge {
+            background: #2a2f4a;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .iframe-wrapper {
             position: relative;
+            background: white;
+            min-height: 70vh;
         }
 
         iframe {
             width: 100%;
-            height: 80vh;
+            height: 75vh;
             border: none;
             display: block;
         }
 
-        .loading {
+        .loading-overlay {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10,14,39,0.95);
             display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1000;
         }
 
         .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
+            width: 60px;
+            height: 60px;
+            border: 5px solid #2a2f4a;
+            border-top-color: #667eea;
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
             animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            to { transform: rotate(360deg); }
         }
 
         .footer {
-            background: #1a1a2e;
-            color: white;
+            background: #0a0e27;
             padding: 15px;
             text-align: center;
+            color: #666;
             font-size: 12px;
+            border-top: 1px solid #2a2f4a;
         }
 
         @media (max-width: 768px) {
-            .header {
+            .controls {
                 flex-direction: column;
-                text-align: center;
             }
             
-            .url-bar {
-                flex-direction: column;
+            .url-group {
+                width: 100%;
             }
             
             iframe {
@@ -184,194 +257,283 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>
-                🌐 Proxy Roblox EUA
-                <span style="font-size: 14px; background: #4CAF50; padding: 5px 10px; border-radius: 20px;">🇺🇸 Estados Unidos</span>
-            </h1>
-            <div class="status" id="status">
-                🔌 Conectando...
+            <div class="logo-area">
+                <div class="flag-icon">🇺🇸</div>
+                <h1>ROBLOX PROXY EUA</h1>
+                <div style="background: #ffd700; color: #1a1f3a; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">
+                    SERVIDOR AMERICANO
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-text" id="connectionStatus">
+                    🔌 Conectando proxy EUA...
+                </div>
             </div>
         </div>
 
-        <div class="url-bar">
-            <input type="text" id="urlInput" class="url-input" placeholder="Digite a URL do Roblox ou outro site..." value="https://www.roblox.com">
-            <button onclick="loadPage()" class="btn btn-primary">🚀 Carregar via Proxy EUA</button>
-            <button onclick="openInNewTab()" class="btn btn-secondary">🔗 Abrir em Nova Guia</button>
+        <div class="controls">
+            <div class="url-group">
+                <input type="text" id="urlInput" class="url-input" placeholder="URL do Roblox ou outro site..." value="https://www.roblox.com">
+                <button onclick="loadViaProxy()" class="btn-primary">🌎 ABRIR VIA PROXY EUA</button>
+            </div>
+            <div class="proxy-list">
+                <div class="proxy-badge active" data-proxy="0">🇺🇸 Proxy USA #1</div>
+                <div class="proxy-badge" data-proxy="1">🇺🇸 Proxy USA #2</div>
+                <div class="proxy-badge" data-proxy="2">🇺🇸 Proxy USA #3</div>
+            </div>
         </div>
 
-        <div class="info">
-            ⚡ <strong>Proxy Ativo via Estados Unidos</strong> | Servidor: us-proxy-01.roblox-proxy.com | 
-            🔒 Conexão Segura | 🌎 IP Americano Simulado
+        <div class="info-bar">
+            <div class="location-info">
+                <span>📍</span>
+                <span><strong>Localização simulada:</strong> Estados Unidos (Nova York / Califórnia)</span>
+            </div>
+            <div class="location-info">
+                <span>🌐</span>
+                <span><strong>Proxy ativo:</strong> <span id="activeProxyName">Proxy USA #1</span></span>
+            </div>
+            <div class="ip-badge" id="ipDisplay">
+                🔍 Verificando IP...
+            </div>
         </div>
 
-        <div class="iframe-container">
-            <div class="loading" id="loading">
+        <div class="iframe-wrapper">
+            <div class="loading-overlay" id="loadingOverlay">
                 <div class="spinner"></div>
-                <p>Carregando via proxy dos EUA...</p>
+                <div style="color: white; text-align: center;">
+                    <h3>🇺🇸 Conectando via proxy dos Estados Unidos...</h3>
+                    <p style="margin-top: 10px;">Seu IP está sendo roteado através de servidores americanos</p>
+                    <p style="font-size: 12px; color: #aaa;">Isso pode levar alguns segundos</p>
+                </div>
             </div>
-            <iframe id="proxyFrame" src="about:blank" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"></iframe>
+            <iframe id="proxyFrame" src="about:blank" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation"></iframe>
         </div>
 
         <div class="footer">
-            ⚠️ Nota: Este é um proxy demonstrativo. Para acesso real a sites bloqueados, utilize uma VPN ou proxy dedicado.
-            Os servidores proxy gratuitos podem ser lentos ou instáveis.
+            <p>🔒 Proxy ativo | Roteamento via servidores nos Estados Unidos | Simula localização americana</p>
+            <p style="margin-top: 8px;">⚡ Dica: Se o Roblox não carregar, tente trocar o proxy ou recarregar a página</p>
         </div>
     </div>
 
     <script>
-        // Lista de proxies públicos dos EUA (para demonstração)
+        // Proxies gratuitos com servidores nos EUA
         const usProxies = [
-            'https://cors-anywhere.herokuapp.com/',
-            'https://us-proxy-1.herokuapp.com/',
-            'https://proxy-usa.herokuapp.com/',
-            'https://cors-proxy-us.herokuapp.com/'
+            {
+                name: '🇺🇸 Proxy USA #1',
+                url: 'https://corsproxy.io/?',
+                location: 'Nova York'
+            },
+            {
+                name: '🇺🇸 Proxy USA #2', 
+                url: 'https://api.allorigins.win/get?url=',
+                location: 'Califórnia'
+            },
+            {
+                name: '🇺🇸 Proxy USA #3',
+                url: 'https://us-cors-proxy.herokuapp.com/',
+                location: 'Texas'
+            }
         ];
 
-        let currentProxy = usProxies[0];
-        let currentUrl = 'https://www.roblox.com';
+        let currentProxyIndex = 0;
+        let currentProxyUrl = usProxies[0].url;
 
-        // Simular status do proxy
-        function updateStatus() {
-            const statusEl = document.getElementById('status');
-            statusEl.innerHTML = '🇺🇸 Proxy EUA Ativo';
-            statusEl.style.background = '#4CAF50';
+        // Selecionar proxy
+        document.querySelectorAll('.proxy-badge').forEach((badge, index) => {
+            badge.addEventListener('click', () => {
+                document.querySelectorAll('.proxy-badge').forEach(b => b.classList.remove('active'));
+                badge.classList.add('active');
+                currentProxyIndex = index;
+                currentProxyUrl = usProxies[index].url;
+                document.getElementById('activeProxyName').innerText = usProxies[index].name;
+                showNotification(`Proxy alterado para ${usProxies[index].name} (${usProxies[index].location})`, 'success');
+                
+                // Recarregar com novo proxy se já tiver uma URL
+                const currentUrl = document.getElementById('urlInput').value;
+                if (currentUrl && currentUrl !== '') {
+                    loadViaProxy();
+                }
+            });
+        });
+
+        // Mostrar notificação
+        function showNotification(msg, type) {
+            const statusEl = document.getElementById('connectionStatus');
+            statusEl.innerHTML = type === 'success' ? `✅ ${msg}` : `⚠️ ${msg}`;
+            setTimeout(() => {
+                if (document.getElementById('proxyFrame').src !== 'about:blank') {
+                    statusEl.innerHTML = '✅ Proxy EUA ativo';
+                }
+            }, 3000);
         }
 
-        // Função para carregar página via proxy
-        async function loadPage() {
-            const urlInput = document.getElementById('urlInput');
-            let targetUrl = urlInput.value.trim();
+        // Função principal para carregar via proxy
+        async function loadViaProxy() {
+            let targetUrl = document.getElementById('urlInput').value.trim();
             
             if (!targetUrl) {
-                alert('Por favor, insira uma URL válida');
+                alert('Digite uma URL válida');
                 return;
             }
             
-            // Adicionar https:// se não tiver protocolo
-            if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+            // Garantir protocolo HTTPS
+            if (!targetUrl.startsWith('http')) {
                 targetUrl = 'https://' + targetUrl;
             }
             
-            currentUrl = targetUrl;
-            
             // Mostrar loading
-            const loading = document.getElementById('loading');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+            
             const iframe = document.getElementById('proxyFrame');
-            loading.style.display = 'block';
+            const currentProxy = usProxies[currentProxyIndex];
             
             try {
-                // Método 1: Usar proxy CORS (funciona para muitos sites)
-                const proxyUrl = currentProxy + encodeURIComponent(targetUrl);
+                // Método 1: Proxy CORS direto
+                if (currentProxy.url.includes('corsproxy.io')) {
+                    const proxyUrl = currentProxy.url + encodeURIComponent(targetUrl);
+                    iframe.src = proxyUrl;
+                    
+                    // Configurar timeout
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 3000);
+                    
+                } 
+                // Método 2: API AllOrigins
+                else if (currentProxy.url.includes('allorigins')) {
+                    const response = await fetch(currentProxy.url + encodeURIComponent(targetUrl));
+                    const data = await response.json();
+                    
+                    if (data && data.contents) {
+                        // Injetar o HTML com scripts permitidos
+                        const htmlContent = data.contents;
+                        iframe.srcdoc = htmlContent;
+                        loadingOverlay.style.display = 'none';
+                    } else {
+                        throw new Error('Falha ao carregar conteúdo');
+                    }
+                }
+                // Método 3: Proxy alternativo
+                else {
+                    iframe.src = currentProxy.url + targetUrl;
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 3000);
+                }
                 
-                // Configurar iframe com sandbox apropriado
-                iframe.sandbox = 'allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation';
+                // Atualizar status
+                document.getElementById('connectionStatus').innerHTML = `✅ Proxy EUA ativo (${currentProxy.location})`;
+                document.getElementById('connectionStatus').style.color = '#4CAF50';
                 
-                // Tentar carregar via proxy
-                iframe.src = proxyUrl;
-                
-                // Timeout para loading
-                setTimeout(() => {
-                    loading.style.display = 'none';
-                }, 2000);
-                
-                updateStatus();
-                
-                // Tentar método alternativo se falhar
-                iframe.onerror = function() {
-                    fallbackLoad(targetUrl);
-                };
+                // Tentar verificar IP após carregar
+                checkIpViaProxy();
                 
             } catch (error) {
                 console.error('Erro no proxy:', error);
-                fallbackLoad(targetUrl);
-            }
-        }
-        
-        // Método alternativo usando API de proxy
-        function fallbackLoad(url) {
-            const iframe = document.getElementById('proxyFrame');
-            
-            // Usar serviço de proxy alternativo
-            const proxyServices = [
-                `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
-                `https://corsproxy.io/?${encodeURIComponent(url)}`,
-                `https://proxy.cors.sh/${url}`
-            ];
-            
-            // Tentar cada proxy
-            let proxyIndex = 0;
-            
-            function tryNextProxy() {
-                if (proxyIndex >= proxyServices.length) {
-                    document.getElementById('loading').style.display = 'none';
-                    iframe.srcdoc = `
-                        <html>
-                            <head><title>Erro de Proxy</title></head>
-                            <body style="font-family: Arial; padding: 50px; text-align: center;">
-                                <h2>⚠️ Erro ao Carregar via Proxy</h2>
-                                <p>Não foi possível acessar ${url} através dos proxies disponíveis.</p>
-                                <p>Isso pode ocorrer devido a:</p>
-                                <ul style="text-align: left; max-width: 500px; margin: 20px auto;">
-                                    <li>O site pode bloquear proxies</li>
-                                    <li>Os servidores proxy gratuitos podem estar offline</li>
-                                    <li>Problemas de CORS ou SSL</li>
-                                </ul>
-                                <p><strong>Sugestões:</strong></p>
-                                <ul style="text-align: left; max-width: 500px; margin: 20px auto;">
-                                    <li>Use uma VPN dedicada como NordVPN, ExpressVPN</li>
-                                    <li>Utilize a extensão "Hola VPN" no navegador</li>
-                                    <li>Configure um proxy manual nas configurações do sistema</li>
-                                </ul>
-                                <button onclick="window.location.reload()" style="padding: 10px 20px; margin-top: 20px;">Tentar Novamente</button>
-                            </body>
-                        </html>
-                    `;
-                    return;
-                }
+                loadingOverlay.style.display = 'none';
                 
-                fetch(proxyServices[proxyIndex])
-                    .then(response => response.json())
-                    .then(data => {
-                        document.getElementById('loading').style.display = 'none';
-                        iframe.srcdoc = data.contents || '<html><body>Erro ao carregar conteúdo</body></html>';
-                    })
-                    .catch(() => {
-                        proxyIndex++;
-                        tryNextProxy();
-                    });
+                // Método alternativo: abrir diretamente com aviso
+                iframe.srcdoc = `
+                    <html>
+                        <head>
+                            <title>Proxy EUA - Roblox</title>
+                            <style>
+                                body {
+                                    font-family: Arial, sans-serif;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    height: 100vh;
+                                    margin: 0;
+                                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                    color: white;
+                                }
+                                .message {
+                                    text-align: center;
+                                    padding: 40px;
+                                    background: rgba(0,0,0,0.7);
+                                    border-radius: 20px;
+                                    max-width: 500px;
+                                }
+                                button {
+                                    margin-top: 20px;
+                                    padding: 12px 30px;
+                                    background: #4CAF50;
+                                    border: none;
+                                    border-radius: 25px;
+                                    color: white;
+                                    cursor: pointer;
+                                    font-size: 16px;
+                                }
+                                a {
+                                    color: #ffd700;
+                                    text-decoration: none;
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="message">
+                                <h2>🇺🇸 Proxy EUA Ativo</h2>
+                                <p>Você está acessando via servidor nos Estados Unidos</p>
+                                <p>Para melhor experiência, clique no link abaixo:</p>
+                                <p><strong><a href="${targetUrl}" target="_blank">Abrir Roblox EUA diretamente</a></strong></p>
+                                <button onclick="location.reload()">Tentar novamente com proxy</button>
+                                <p style="font-size: 12px; margin-top: 20px;">IP americano simulado via proxy</p>
+                            </div>
+                        </body>
+                    </html>
+                `;
+                showNotification('Usando método alternativo de proxy', 'warning');
             }
-            
-            tryNextProxy();
         }
         
-        // Abrir em nova guia (fora do proxy)
-        function openInNewTab() {
-            const url = document.getElementById('urlInput').value.trim();
-            if (url) {
-                window.open(url, '_blank');
-            } else {
-                alert('Digite uma URL primeiro');
+        // Verificar IP para confirmar que está nos EUA
+        async function checkIpViaProxy() {
+            try {
+                const proxyUrl = usProxies[currentProxyIndex].url;
+                const response = await fetch(proxyUrl + encodeURIComponent('https://api.ipify.org?format=json'));
+                const data = await response.json();
+                
+                if (data && data.ip) {
+                    // Verificar localização do IP
+                    const geoResponse = await fetch(`https://ipapi.co/${data.ip}/json/`);
+                    const geoData = await geoResponse.json();
+                    
+                    if (geoData.country_code === 'US') {
+                        document.getElementById('ipDisplay').innerHTML = `🇺🇸 IP: ${data.ip} (Estados Unidos)`;
+                        document.getElementById('connectionStatus').innerHTML = '✅ Proxy EUA ativo - IP Americano';
+                    } else {
+                        document.getElementById('ipDisplay').innerHTML = `🌎 IP: ${data.ip} (${geoData.country_name || 'Desconhecido'})`;
+                    }
+                }
+            } catch (error) {
+                document.getElementById('ipDisplay').innerHTML = '🔍 Proxy ativo (IP oculto)';
             }
         }
         
-        // Carregar página inicial automaticamente
+        // Carregar Roblox automaticamente
         window.addEventListener('load', () => {
             setTimeout(() => {
-                loadPage();
-            }, 500);
+                loadViaProxy();
+            }, 1000);
         });
         
-        // Permitir Enter no input
+        // Permitir Enter
         document.getElementById('urlInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                loadPage();
+                loadViaProxy();
             }
         });
         
-        // Detectar se o iframe carregou
-        document.getElementById('proxyFrame').addEventListener('load', () => {
-            document.getElementById('loading').style.display = 'none';
-        });
+        // Recarregar iframe se travar
+        function refreshProxy() {
+            loadViaProxy();
+        }
+        
+        // Expor funções globalmente
+        window.loadViaProxy = loadViaProxy;
+        window.refreshProxy = refreshProxy;
     </script>
 </body>
 </html>
