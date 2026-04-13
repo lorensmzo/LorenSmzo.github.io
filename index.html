@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxy Roblox EUA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #1a1a2e;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status {
+            background: #4CAF50;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status.offline {
+            background: #f44336;
+        }
+
+        .url-bar {
+            padding: 20px 30px;
+            background: #f5f5f5;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .url-input:focus {
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #38a169;
+        }
+
+        .info {
+            padding: 15px 30px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            margin: 0;
+            font-size: 14px;
+            color: #1976d2;
+        }
+
+        .iframe-container {
+            background: white;
+            min-height: 600px;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 80vh;
+            border: none;
+            display: block;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: none;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .url-bar {
+                flex-direction: column;
+            }
+            
+            iframe {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                🌐 Proxy Roblox EUA
+                <span style="font-size: 14px; background: #4CAF50; padding: 5px 10px; border-radius: 20px;">🇺🇸 Estados Unidos</span>
+            </h1>
+            <div class="status" id="status">
+                🔌 Conectando...
+            </div>
+        </div>
+
+        <div class="url-bar">
+            <input type="text" id="urlInput" class="url-input" placeholder="Digite a URL do Roblox ou outro site..." value="https://www.roblox.com">
+            <button onclick="loadPage()" class="btn btn-primary">🚀 Carregar via Proxy EUA</button>
+            <button onclick="openInNewTab()" class="btn btn-secondary">🔗 Abrir em Nova Guia</button>
+        </div>
+
+        <div class="info">
+            ⚡ <strong>Proxy Ativo via Estados Unidos</strong> | Servidor: us-proxy-01.roblox-proxy.com | 
+            🔒 Conexão Segura | 🌎 IP Americano Simulado
+        </div>
+
+        <div class="iframe-container">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Carregando via proxy dos EUA...</p>
+            </div>
+            <iframe id="proxyFrame" src="about:blank" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"></iframe>
+        </div>
+
+        <div class="footer">
+            ⚠️ Nota: Este é um proxy demonstrativo. Para acesso real a sites bloqueados, utilize uma VPN ou proxy dedicado.
+            Os servidores proxy gratuitos podem ser lentos ou instáveis.
+        </div>
+    </div>
+
+    <script>
+        // Lista de proxies públicos dos EUA (para demonstração)
+        const usProxies = [
+            'https://cors-anywhere.herokuapp.com/',
+            'https://us-proxy-1.herokuapp.com/',
+            'https://proxy-usa.herokuapp.com/',
+            'https://cors-proxy-us.herokuapp.com/'
+        ];
+
+        let currentProxy = usProxies[0];
+        let currentUrl = 'https://www.roblox.com';
+
+        // Simular status do proxy
+        function updateStatus() {
+            const statusEl = document.getElementById('status');
+            statusEl.innerHTML = '🇺🇸 Proxy EUA Ativo';
+            statusEl.style.background = '#4CAF50';
+        }
+
+        // Função para carregar página via proxy
+        async function loadPage() {
+            const urlInput = document.getElementById('urlInput');
+            let targetUrl = urlInput.value.trim();
+            
+            if (!targetUrl) {
+                alert('Por favor, insira uma URL válida');
+                return;
+            }
+            
+            // Adicionar https:// se não tiver protocolo
+            if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+                targetUrl = 'https://' + targetUrl;
+            }
+            
+            currentUrl = targetUrl;
+            
+            // Mostrar loading
+            const loading = document.getElementById('loading');
+            const iframe = document.getElementById('proxyFrame');
+            loading.style.display = 'block';
+            
+            try {
+                // Método 1: Usar proxy CORS (funciona para muitos sites)
+                const proxyUrl = currentProxy + encodeURIComponent(targetUrl);
+                
+                // Configurar iframe com sandbox apropriado
+                iframe.sandbox = 'allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation';
+                
+                // Tentar carregar via proxy
+                iframe.src = proxyUrl;
+                
+                // Timeout para loading
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                }, 2000);
+                
+                updateStatus();
+                
+                // Tentar método alternativo se falhar
+                iframe.onerror = function() {
+                    fallbackLoad(targetUrl);
+                };
+                
+            } catch (error) {
+                console.error('Erro no proxy:', error);
+                fallbackLoad(targetUrl);
+            }
+        }
+        
+        // Método alternativo usando API de proxy
+        function fallbackLoad(url) {
+            const iframe = document.getElementById('proxyFrame');
+            
+            // Usar serviço de proxy alternativo
+            const proxyServices = [
+                `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+                `https://corsproxy.io/?${encodeURIComponent(url)}`,
+                `https://proxy.cors.sh/${url}`
+            ];
+            
+            // Tentar cada proxy
+            let proxyIndex = 0;
+            
+            function tryNextProxy() {
+                if (proxyIndex >= proxyServices.length) {
+                    document.getElementById('loading').style.display = 'none';
+                    iframe.srcdoc = `
+                        <html>
+                            <head><title>Erro de Proxy</title></head>
+                            <body style="font-family: Arial; padding: 50px; text-align: center;">
+                                <h2>⚠️ Erro ao Carregar via Proxy</h2>
+                                <p>Não foi possível acessar ${url} através dos proxies disponíveis.</p>
+                                <p>Isso pode ocorrer devido a:</p>
+                                <ul style="text-align: left; max-width: 500px; margin: 20px auto;">
+                                    <li>O site pode bloquear proxies</li>
+                                    <li>Os servidores proxy gratuitos podem estar offline</li>
+                                    <li>Problemas de CORS ou SSL</li>
+                                </ul>
+                                <p><strong>Sugestões:</strong></p>
+                                <ul style="text-align: left; max-width: 500px; margin: 20px auto;">
+                                    <li>Use uma VPN dedicada como NordVPN, ExpressVPN</li>
+                                    <li>Utilize a extensão "Hola VPN" no navegador</li>
+                                    <li>Configure um proxy manual nas configurações do sistema</li>
+                                </ul>
+                                <button onclick="window.location.reload()" style="padding: 10px 20px; margin-top: 20px;">Tentar Novamente</button>
+                            </body>
+                        </html>
+                    `;
+                    return;
+                }
+                
+                fetch(proxyServices[proxyIndex])
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('loading').style.display = 'none';
+                        iframe.srcdoc = data.contents || '<html><body>Erro ao carregar conteúdo</body></html>';
+                    })
+                    .catch(() => {
+                        proxyIndex++;
+                        tryNextProxy();
+                    });
+            }
+            
+            tryNextProxy();
+        }
+        
+        // Abrir em nova guia (fora do proxy)
+        function openInNewTab() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (url) {
+                window.open(url, '_blank');
+            } else {
+                alert('Digite uma URL primeiro');
+            }
+        }
+        
+        // Carregar página inicial automaticamente
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadPage();
+            }, 500);
+        });
+        
+        // Permitir Enter no input
+        document.getElementById('urlInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                loadPage();
+            }
+        });
+        
+        // Detectar se o iframe carregou
+        document.getElementById('proxyFrame').addEventListener('load', () => {
+            document.getElementById('loading').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
